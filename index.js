@@ -55,7 +55,7 @@ console.log(getProducts(products));
 const scores = [85, 92, 67, 100, 74, 58, 91, 76, 88];
 
 function getScores(array) {
-  for (let value of scores) {
+  for (let value of array) {
     console.log(value);
   }
 }
@@ -74,6 +74,9 @@ function getPassedScores(array) {
 console.log(getPassedScores(scores));
 
 function getTopScores(array, count) {
+  if (count <= 0) {
+    return [];
+  }
   return array.slice(-count);
 }
 
@@ -105,7 +108,7 @@ function getMessages(string) {
 console.log(getMessages(messages));
 
 function getMessagesCount(string) {
-  return string.length;
+  return string.split("|").length;
 }
 
 console.log(getMessagesCount(messages));
@@ -151,7 +154,7 @@ function cancelLastClient(array) {
 }
 
 function getClients(array) {
-  return array.join("→");
+  return array.join(" → ");
 }
 
 addClient(clients, "Lisa");
